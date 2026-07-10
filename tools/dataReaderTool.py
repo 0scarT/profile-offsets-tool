@@ -38,12 +38,24 @@ class DataReaderTool:
     """def __init__(self):
     self.profiles = None"""
 
-    def dataRasterReaderTool(self, iface1, tool1, profile1, pointstoDraw1, resolution_mode):
+    def dataRasterReaderTool(
+        self, iface1, tool1, profile1, pointstoDraw1, resolution_mode, offset_distance=0.0
+    ):
         """
         Return a dictionnary : {"layer" : layer read,
                                 "band" : band read,
                                 "l" : array of computed lenght,
                                 "z" : array of computed z
+
+        offset_distance: if non-zero, each segment is translated
+            perpendicular to its own direction by this signed distance
+            (map units) before sampling. Since a pure perpendicular
+            translation of a straight segment does not change its length,
+            the resulting "l" (station) values stay locked to the
+            un-offset line's stations, so the offset profile does not
+            drift/lag relative to the main profile through turns (unlike
+            a buffered/joined offset polyline, whose arc length differs
+            from the center line's at each bend).
         """
         # init
         self.tool = tool1  # needed to transform point coordinates
@@ -64,6 +76,20 @@ class DataReaderTool:
         # work for each segment of polyline
         first_segment = True
         for p_start, p_end in zip(self.pointstoDraw[:-1], self.pointstoDraw[1:]):
+
+            if offset_distance:
+                # Translate this segment perpendicular to its own direction.
+                # A translation preserves segment length exactly, so the
+                # station distance (l, computed below from x1D/y1D/x2D/y2D)
+                # stays identical to the un-offset line's.
+                dxSeg = float(p_end[0]) - float(p_start[0])
+                dySeg = float(p_end[1]) - float(p_start[1])
+                segLen = sqrt(dxSeg * dxSeg + dySeg * dySeg)
+                if segLen > 0:
+                    offX = -dySeg / segLen * offset_distance
+                    offY = dxSeg / segLen * offset_distance
+                    p_start = (float(p_start[0]) + offX, float(p_start[1]) + offY)
+                    p_end = (float(p_end[0]) + offX, float(p_end[1]) + offY)
 
             # for each polylines, set points x,y with map crs (%D) and layer crs (%C)
             pointstoCal1 = self.tool.toLayerCoordinates(

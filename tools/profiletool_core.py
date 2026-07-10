@@ -184,8 +184,16 @@ class ProfileToolCore(QWidget):
             polyline = max(parts, key=len)
         return [[pt.x(), pt.y()] for pt in polyline]
 
-    def readLayerProfile(self, row, points):
-        """Build a profile dictionary for table row `row` along `points`."""
+    def readLayerProfile(self, row, points, offset_distance=0.0):
+        """Build a profile dictionary for table row `row` along `points`.
+
+        offset_distance is only used for raster/mesh/plugin layers (see
+        DataReaderTool.dataRasterReaderTool): it perpendicularly translates
+        each segment of `points` by that signed distance so the resulting
+        profile's stations stay locked to the original (un-offset) line.
+        For vector layers, pass an already-offset `points` line instead
+        (offset_distance is ignored there).
+        """
         layer = self.dockwidget.mdl.item(row, 5).data(Qt.ItemDataRole.EditRole)
         profile = {"layer": layer}
         profile["band"] = self.dockwidget.mdl.item(row, 3).data(Qt.ItemDataRole.EditRole)
@@ -213,6 +221,7 @@ class ProfileToolCore(QWidget):
                 profile,
                 points,
                 resolution_mode,
+                offset_distance=offset_distance,
             )
         # Plotting coordinate values are initialized on plotProfil
         profile["plot_x"] = []
@@ -239,29 +248,53 @@ class ProfileToolCore(QWidget):
         self.offsetProfilesRight = []
         self.distancesPicked = []
 
-        # compute the offset polylines (if enabled) once for all layers
-        offsetEnabled = self.dockwidget.cbOffsetProfiles.isChecked()
+        offsetEnabled = self.dockwidget.cbOffsetProfiles.isChecked() and len(
+            self.pointstoDraw
+        ) > 1
         offsetDistance = self.dockwidget.sbOffsetDistance.value()
+        # Vector layers are offset by building an actual buffered/joined
+        # offset line to search features along (computed once, shared by
+        # all vector rows below).
         if offsetEnabled:
-            pointsLeft = self.computeOffsetPoints(self.pointstoDraw, offsetDistance)
-            pointsRight = self.computeOffsetPoints(self.pointstoDraw, -offsetDistance)
+            vectorPointsLeft = self.computeOffsetPoints(self.pointstoDraw, offsetDistance)
+            vectorPointsRight = self.computeOffsetPoints(self.pointstoDraw, -offsetDistance)
         else:
-            pointsLeft = []
-            pointsRight = []
+            vectorPointsLeft = []
+            vectorPointsRight = []
 
         # calculate profiles
         for i in range(0, self.dockwidget.mdl.rowCount()):
             self.profiles.append(self.readLayerProfile(i, self.pointstoDraw))
 
-            if len(pointsLeft) > 1:
-                self.offsetProfilesLeft.append(self.readLayerProfile(i, pointsLeft))
-            else:
+            if not offsetEnabled:
                 self.offsetProfilesLeft.append(None)
-
-            if len(pointsRight) > 1:
-                self.offsetProfilesRight.append(self.readLayerProfile(i, pointsRight))
-            else:
                 self.offsetProfilesRight.append(None)
+                continue
+
+            layer = self.dockwidget.mdl.item(i, 5).data(Qt.ItemDataRole.EditRole)
+            if layer.type() == QgsMapLayer.VectorLayer:
+                # Buffer-based search along an actual offset line.
+                self.offsetProfilesLeft.append(
+                    self.readLayerProfile(i, vectorPointsLeft)
+                    if len(vectorPointsLeft) > 1
+                    else None
+                )
+                self.offsetProfilesRight.append(
+                    self.readLayerProfile(i, vectorPointsRight)
+                    if len(vectorPointsRight) > 1
+                    else None
+                )
+            else:
+                # Raster/mesh/plugin layers: sample perpendicular to the
+                # ORIGINAL line at the same stations as the main profile,
+                # so the offset curves stay aligned with it through turns
+                # instead of drifting/lagging (see dataRasterReaderTool).
+                self.offsetProfilesLeft.append(
+                    self.readLayerProfile(i, self.pointstoDraw, offset_distance=offsetDistance)
+                )
+                self.offsetProfilesRight.append(
+                    self.readLayerProfile(i, self.pointstoDraw, offset_distance=-offsetDistance)
+                )
 
         if plotProfil:
             self.plotProfil()
