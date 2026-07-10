@@ -13,7 +13,7 @@ experimental=False
 deprecated=False
 
 changelog=
-    4.4.0 : Add option to show 2 additional offset profiles (left/right of the drawn line, configurable distance, default 10m)
+    4.4.0 : Add option to show 2 additional offset profiles (left/right of the drawn line, configurable distance and color, default 10m)
     4.3.4 : Remaining fixes for QGIS4 support (#108 by @Githubcopilot111)
     4.3.3 : QGIS4 support (#106 by @kannes)
     4.3.2 : Add support for picking and saving profile points when "Link mouse position" and "Tools Settings > Save seleted points..." are enabled(by Christoph Candido - github/cxcandid)

@@ -39,10 +39,11 @@ from qgis.core import (
 # from qgis.gui import *
 # from qgis.PyQt import QtCore, QtGui, uic
 from qgis.PyQt import uic
-from qgis.PyQt.QtCore import QModelIndex, Qt, QVariant, pyqtSignal
-from qgis.PyQt.QtGui import QStandardItemModel
+from qgis.PyQt.QtCore import QModelIndex, QSettings, Qt, QVariant, pyqtSignal
+from qgis.PyQt.QtGui import QColor, QStandardItemModel
 from qgis.PyQt.QtWidgets import (
     QApplication,
+    QColorDialog,
     QDockWidget,
     QGroupBox,
     QHBoxLayout,
@@ -118,6 +119,16 @@ class PTDockWidget(QDockWidget, FormClass):
         self.plotlibrary = None  # The plotting library to use
         self.showcursor = True
 
+        # offset profile colors (persisted between sessions)
+        self.offsetLeftColor = QColor(
+            QSettings().value("profiletool/offsetLeftColor", "#00aaff")
+        )
+        self.offsetRightColor = QColor(
+            QSettings().value("profiletool/offsetRightColor", "#ff5500")
+        )
+        self.updateOffsetColorButton(self.btnOffsetLeftColor, self.offsetLeftColor)
+        self.updateOffsetColorButton(self.btnOffsetRightColor, self.offsetRightColor)
+
         # Signals
         self.butSaveAs.clicked.connect(self.saveAs)
         self.tableView.clicked.connect(self._onClick)
@@ -134,6 +145,8 @@ class PTDockWidget(QDockWidget, FormClass):
         self.profileInterpolationCheckBox.stateChanged.connect(self.refreshPlot)
         self.cbOffsetProfiles.stateChanged.connect(self.offsetProfilesToggled)
         self.sbOffsetDistance.editingFinished.connect(self.offsetDistanceChanged)
+        self.btnOffsetLeftColor.clicked.connect(self.pickOffsetLeftColor)
+        self.btnOffsetRightColor.clicked.connect(self.pickOffsetRightColor)
 
         self.cbSameAxisScale.stateChanged.connect(self._onSameAxisScaleStateChanged)
 
@@ -341,15 +354,43 @@ class PTDockWidget(QDockWidget, FormClass):
         self.profiletoolcore.updateProfil(self.profiletoolcore.pointstoDraw, False, True)
 
     def offsetProfilesToggled(self, state):
-        # Enable the distance spinbox only when offset profiles are shown,
-        # and recompute the profiles to add/remove the offset curves.
+        # Enable the distance spinbox and color buttons only when offset
+        # profiles are shown, and recompute the profiles to add/remove the
+        # offset curves.
         self.sbOffsetDistance.setEnabled(bool(state))
+        self.btnOffsetLeftColor.setEnabled(bool(state))
+        self.btnOffsetRightColor.setEnabled(bool(state))
         self.refreshPlot()
 
     def offsetDistanceChanged(self):
         # Recompute offset profiles when the distance value changed
         # (only relevant when offset profiles are currently shown).
         if self.cbOffsetProfiles.isChecked():
+            self.refreshPlot()
+
+    def updateOffsetColorButton(self, button, color):
+        # Show the current color as the button's background so the user
+        # can see at a glance what each offset profile will look like.
+        button.setStyleSheet(
+            "QToolButton {{ background-color: {0}; border: 1px solid black; }}".format(
+                color.name()
+            )
+        )
+
+    def pickOffsetLeftColor(self):
+        color = QColorDialog.getColor(self.offsetLeftColor, self, "Choose left offset color")
+        if color.isValid():
+            self.offsetLeftColor = color
+            self.updateOffsetColorButton(self.btnOffsetLeftColor, color)
+            QSettings().setValue("profiletool/offsetLeftColor", color.name())
+            self.refreshPlot()
+
+    def pickOffsetRightColor(self):
+        color = QColorDialog.getColor(self.offsetRightColor, self, "Choose right offset color")
+        if color.isValid():
+            self.offsetRightColor = color
+            self.updateOffsetColorButton(self.btnOffsetRightColor, color)
+            QSettings().setValue("profiletool/offsetRightColor", color.name())
             self.refreshPlot()
 
     def _onClick(self, index1):  # action when clicking the tableview

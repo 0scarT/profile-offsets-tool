@@ -199,6 +199,12 @@ class PlottingTool:
             wdg.plotWdg.figure.get_axes()[0].redraw_in_frame()
             wdg.plotWdg.draw()
 
+    def offsetCurveColor(self, wdg, sign):
+        """Return the user-configured color for the left ("+") or right
+        ("-") offset profile curves (set via the Options tab color pickers).
+        """
+        return wdg.offsetLeftColor if sign == "+" else wdg.offsetRightColor
+
     def attachOffsetCurves(self, wdg, offsetProfilesLeft, offsetProfilesRight, model1, library):
         """Plot the (optional) offset profiles as dashed lines.
 
@@ -222,7 +228,7 @@ class PlottingTool:
                     y = np.array(profile["plot_y"], dtype=float)
                     x = np.array(profile["plot_x"])
                     pen = pg.mkPen(
-                        model1.item(i, 1).data(Qt.ItemDataRole.BackgroundRole),
+                        self.offsetCurveColor(wdg, sign),
                         width=1,
                         style=Qt.PenStyle.DashLine,
                     )
@@ -254,7 +260,7 @@ class PlottingTool:
                     self.changeColor(
                         wdg,
                         "Matplotlib",
-                        model1.item(i, 1).data(Qt.ItemDataRole.BackgroundRole),
+                        self.offsetCurveColor(wdg, sign),
                         tmp_name,
                     )
             wdg.plotWdg.figure.get_axes()[0].redraw_in_frame()
