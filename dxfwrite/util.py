@@ -35,13 +35,13 @@ else:  # PYTHON2
     from StringIO import StringIO
 
     def is_string(value):
-        return isinstance(value, basestring)
+        return isinstance(value, str)
 
     def to_unicode(value):
         return str(value).decode('utf-8')
 
     def to_string(value):
-        if not isinstance(value, basestring):
+        if not isinstance(value, str):
             return str(value)
         else:
             escaped_value = value.encode("raw_unicode_escape")

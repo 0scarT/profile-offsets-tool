@@ -52,7 +52,7 @@ class ProfiletoolMapToolRenderer:
         self.rubberbandpoint = QgsVertexMarker(self.iface.mapCanvas())
         self.rubberbandpoint.setColor(QColor(Qt.GlobalColor.red))
         self.rubberbandpoint.setIconSize(5)
-        self.rubberbandpoint.setIconType(QgsVertexMarker.ICON_BOX)  # or ICON_CROSS, ICON_X
+        self.rubberbandpoint.setIconType(QgsVertexMarker.IconType.ICON_BOX)  # or ICON_CROSS, ICON_X
         self.rubberbandpoint.setPenWidth(3)
 
         self.rubberbandbuf = QgsRubberBand(self.iface.mapCanvas())

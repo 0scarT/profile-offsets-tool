@@ -38,7 +38,7 @@ class PrintExporter(Exporter):
         printer = QtGui.QPrinter(QtGui.QPrinter.HighResolution)
         dialog = QtGui.QPrintDialog(printer)
         dialog.setWindowTitle(translate('Exporter', "Print Document"))
-        if dialog.exec_() != QtWidgets.QDialog.DialogCode.Accepted:
+        if dialog.exec() != QtWidgets.QDialog.DialogCode.Accepted:
             return
             
         res = QtGui.QGuiApplication.primaryScreen().physicalDotsPerInchX()

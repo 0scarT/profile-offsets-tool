@@ -193,7 +193,7 @@ class DataReaderTool:
         choosenBand = self.profiles["band"]
 
         z = []
-        if layer.type() == layer.PluginLayer and isProfilable(layer):
+        if layer.type() == Qgis.LayerType.Plugin and isProfilable(layer):
             for n, coords in enumerate(zip(x, y)):
                 ident = layer.identify(QgsPointXY(*coords))
                 try:
@@ -202,7 +202,7 @@ class DataReaderTool:
                     attr = 0
                 z.append(attr)
                 self._status_update((100 * n) // (len(x) - 1))
-        elif layer.type() == layer.MeshLayer:
+        elif layer.type() == Qgis.LayerType.Mesh:
             identifier = qgis.gui.QgsMapToolIdentify(qgis.utils.iface.mapCanvas())
             meshFld = QCoreApplication.translate("QgsMapToolIdentify", "Scalar Value")
             for n, coords in enumerate(zip(x, y)):

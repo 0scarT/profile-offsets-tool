@@ -23,14 +23,14 @@
 #
 # ---------------------------------------------------------------------
 
-from qgis.core import QgsWkbTypes
+from qgis.core import Qgis
 
 
 def isProfilable(layer):
     """Returns True if layer can be profiled, else returns False"""
     return (
-        (layer.type() == layer.RasterLayer)
-        or (layer.type() == layer.MeshLayer)
-        or (layer.type() == layer.PluginLayer and layer.LAYER_TYPE == "selafin_viewer")
-        or (layer.type() == layer.VectorLayer and layer.geometryType() == QgsWkbTypes.PointGeometry)
+        (layer.type() == Qgis.LayerType.Raster)
+        or (layer.type() == Qgis.LayerType.Mesh)
+        or (layer.type() == Qgis.LayerType.Plugin and layer.LAYER_TYPE == "selafin_viewer")
+        or (layer.type() == Qgis.LayerType.Vector and layer.geometryType() == Qgis.GeometryType.Point)
     )

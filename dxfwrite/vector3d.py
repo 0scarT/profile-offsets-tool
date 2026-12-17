@@ -11,6 +11,8 @@
 
 __author__ = "mozman <mozman@gmx.at>"
 
+from functools import reduce
+
 
 def vector3d(vector):
     """ return a 3d vector """

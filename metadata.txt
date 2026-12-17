@@ -12,7 +12,7 @@ about=Plots profile lines from raster layers or point vector layers with an elev
 
     Fork of "Profile tool" 4.3.4 (https://github.com/PANOimagen/profiletool) by Borys Jurgiel, Patrice Verchere, Etienne Tourigny and Javier Becerra, licensed under GNU GPL 2+.
 category=Raster
-version=1.0.0
+version=1.0.1
 author=Oscar Törsleff
 email=otorsleff@gmail.com
 supportsQt6=True
@@ -23,6 +23,7 @@ experimental=False
 deprecated=False
 
 changelog=
+    1.0.1 : Fix crash with multi-part lines; remove unused parts of the bundled pyqtgraph library
     1.0.0 : First release as "Profile Offsets Tool", forked from Profile tool 4.3.4
         - Left/right offset profiles with configurable distance and colour
         - Configurable X:Y axis scale ratio

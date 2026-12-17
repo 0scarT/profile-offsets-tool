@@ -165,12 +165,7 @@ class ProfileToolCore(QWidget):
         """
         if len(points) < 2 or not distance:
             return []
-        try:
-            # QGIS >= 3.20
-            join_style = Qgis.JoinStyle.Round
-        except AttributeError:
-            # older QGIS releases exposed the enum on QgsGeometry itself
-            join_style = QgsGeometry.JoinStyleRound
+        join_style = Qgis.JoinStyle.Round
         geom = QgsGeometry.fromPolylineXY([QgsPointXY(*p) for p in points])
         offsetGeom = geom.offsetCurve(distance, 8, join_style, 2.0)
         if offsetGeom.isNull() or offsetGeom.isEmpty():
@@ -206,7 +201,7 @@ class ProfileToolCore(QWidget):
         profile = {"layer": layer}
         profile["band"] = self.dockwidget.mdl.item(row, 3).data(Qt.ItemDataRole.EditRole)
 
-        if layer.type() == QgsMapLayer.VectorLayer:
+        if layer.type() == Qgis.LayerType.Vector:
             profile, _, _ = DataReaderTool().dataVectorReaderTool(
                 self.iface,
                 self.toolrenderer.tool,
@@ -265,7 +260,7 @@ class ProfileToolCore(QWidget):
         # all vector rows below). Raster/mesh rows don't need it.
         hasVectorRow = any(
             self.dockwidget.mdl.item(i, 5).data(Qt.ItemDataRole.EditRole).type()
-            == QgsMapLayer.VectorLayer
+            == Qgis.LayerType.Vector
             for i in range(self.dockwidget.mdl.rowCount())
         )
         if offsetEnabled and hasVectorRow:
@@ -285,7 +280,7 @@ class ProfileToolCore(QWidget):
                 continue
 
             layer = self.dockwidget.mdl.item(i, 5).data(Qt.ItemDataRole.EditRole)
-            if layer.type() == QgsMapLayer.VectorLayer:
+            if layer.type() == Qgis.LayerType.Vector:
                 # Buffer-based search along an actual offset line.
                 self.offsetProfilesLeft.append(
                     self.readLayerProfile(i, vectorPointsLeft)
@@ -328,7 +323,7 @@ class ProfileToolCore(QWidget):
         for i in range(0, self.dockwidget.mdl.rowCount()):
             if (
                 self.dockwidget.mdl.item(i, 5).data(Qt.ItemDataRole.EditRole).type()
-                == QgsMapLayer.VectorLayer
+                == Qgis.LayerType.Vector
             ):
                 _, buffer, multipoly = DataReaderTool().dataVectorReaderTool(
                     self.iface,
@@ -400,7 +395,7 @@ class ProfileToolCore(QWidget):
                         if layers:
                             layer = layers[0]
                             hasFields = all(v in [f.name() for f in layer.fields()] for v in ['d','z'])
-                            if hasFields and layer.type() == QgsMapLayer.VectorLayer and layer.geometryType() == QgsWkbTypes.PointGeometry:
+                            if hasFields and layer.type() == Qgis.LayerType.Vector and layer.geometryType() == Qgis.GeometryType.Point:
                                 self.pointLayer = layer
                             
                     if not self.pointLayer:
@@ -414,7 +409,7 @@ class ProfileToolCore(QWidget):
                     feat['d'] = x.item()
                     feat['z'] = y.item()
                     provider.addFeatures([feat])
-                    self.iface.messageBar().pushMessage("Profile Offsets Tool", "Point added to layer \"profile_points\"", level=Qgis.Info)
+                    self.iface.messageBar().pushMessage("Profile Offsets Tool", "Point added to layer \"profile_points\"", level=Qgis.MessageLevel.Info)
                     qmlPath = os.path.dirname(__file__)
                     qmlPath = os.path.dirname(qmlPath)
                     self.pointLayer.loadNamedStyle(qmlPath+'/profile_points/profile_points.qml')

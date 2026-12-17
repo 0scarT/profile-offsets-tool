@@ -23,6 +23,7 @@
 #
 # ---------------------------------------------------------------------
 from qgis.core import (
+    Qgis,
     QgsFeature,
     QgsFeatureRequest,
     QgsGeometry,
@@ -62,13 +63,13 @@ class SelectLineTool:
     def checkIsLineLayer(layer):
         if layer is None or layer.type() != QgsMapLayer.LayerType.VectorLayer:
             return False
-        return layer.geometryType() == QgsWkbTypes.LineGeometry
+        return layer.geometryType() == Qgis.GeometryType.Line
 
     @staticmethod
     def checkIsPointLayer(layer):
         if layer is None or layer.type() != QgsMapLayer.LayerType.VectorLayer:
             return False
-        return layer.geometryType() == QgsWkbTypes.PointGeometry
+        return layer.geometryType() == Qgis.GeometryType.Point
 
     @staticmethod
     def select_closest_feature(iface, layer, point):
@@ -94,7 +95,7 @@ class SelectLineTool:
         ):
             closestFeature = None
 
-        booltemp = layer.geometryType() != QgsWkbTypes.PointGeometry
+        booltemp = layer.geometryType() != Qgis.GeometryType.Point
 
         if booltemp and closestFeature is not None:
             # find the furthest bounding box borders

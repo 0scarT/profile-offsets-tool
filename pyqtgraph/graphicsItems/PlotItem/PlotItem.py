@@ -708,7 +708,7 @@ class PlotItem(GraphicsWidget):
         constKwargs = constKwargs or {}
         xy: 'dict[str, list | None]' = dict(x=x, y=y)
         for key, oppositeVal in zip(('x', 'y'), [y, x]):
-            oppositeVal: 'Iterable | None'
+            oppositeVal: 'collections.abc.Iterable | None'
             val = xy[key]
             if val is None:
                 # Other curve has all data, make range that supports longest chain

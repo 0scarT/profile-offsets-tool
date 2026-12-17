@@ -34,7 +34,7 @@ from .debug import printExc
 try:
     from importlib import reload as orig_reload
 except ImportError:
-    orig_reload = reload
+    orig_reload = None  # Python 2 builtin; not needed on Python 3
 
 
 def reloadAll(prefix=None, debug=False):

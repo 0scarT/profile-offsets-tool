@@ -246,7 +246,6 @@ from .GraphicsScene import GraphicsScene
 from .imageview import *
 
 # indirect imports known to be used outside of the library
-from .metaarray import MetaArray
 from .Point import Point
 from .Qt import isQObjectAlive
 from .SignalProxy import *
@@ -280,7 +279,6 @@ from .widgets.PathButton import *
 from .widgets.PlotWidget import *
 from .widgets.ProgressDialog import *
 from .widgets.RawImageWidget import *
-from .widgets.RemoteGraphicsView import RemoteGraphicsView
 from .widgets.ScatterPlotWidget import *
 from .widgets.SpinBox import *
 from .widgets.TableWidget import *
