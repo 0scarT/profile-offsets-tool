@@ -16,9 +16,9 @@ version=1.0.0
 author=Oscar Törsleff
 email=otorsleff@gmail.com
 supportsQt6=True
-homepage=https://github.com/0scarT/profiletool-master
-tracker=https://github.com/0scarT/profiletool-master/issues
-repository=https://github.com/0scarT/profiletool-master
+homepage=https://github.com/0scarT/profile-offsets-tool
+tracker=https://github.com/0scarT/profile-offsets-tool/issues
+repository=https://github.com/0scarT/profile-offsets-tool
 experimental=False
 deprecated=False
 

@@ -8,8 +8,6 @@ Supports 3D polyline export to dxf.
 
 It has its own name, menu, dock and settings, so it can be installed side by side with the original Profile Tool.
 
-**Author:** Oscar Törsleff
-
 ![Profile Offsets Tool icon](icons/profileIcon.png)
 
 ## Installation
@@ -46,14 +44,9 @@ Results can be exported as PNG, SVG, PDF, a 3D or 2D DXF polyline, copied as a t
 
 See the **[full user guide](USAGE.md)** for all options, exports and troubleshooting.
 
-## Building a release
+## Author
 
-Bump `version` (and add a `changelog` entry) in `metadata.txt`, commit, then run
-
-    python scripts/build_zip.py
-
-and upload `dist/profile_offsets_tool-<version>.zip` at https://plugins.qgis.org.
-Only files tracked by git are packaged.
+Oscar Törsleff
 
 ## Origin
 
