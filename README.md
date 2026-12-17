@@ -10,6 +10,15 @@ It has its own name, menu, dock and settings, so it can be installed side by sid
 
 **Author:** Oscar Törsleff
 
+## Building a release
+
+Bump `version` (and add a `changelog` entry) in `metadata.txt`, commit, then run
+
+    python scripts/build_zip.py
+
+and upload `dist/profile_offsets_tool-<version>.zip` at https://plugins.qgis.org.
+Only files tracked by git are packaged.
+
 ## Origin
 
 This is a fork of the [Profile Tool](https://github.com/PANOimagen/profiletool) QGIS plugin

@@ -16,8 +16,17 @@ version=1.0.0
 author=Oscar Törsleff
 email=otorsleff@gmail.com
 supportsQt6=True
+homepage=https://github.com/0scarT/profiletool-master
+tracker=https://github.com/0scarT/profiletool-master/issues
+repository=https://github.com/0scarT/profiletool-master
 experimental=False
 deprecated=False
+
+changelog=
+    1.0.0 : First release as "Profile Offsets Tool", forked from Profile tool 4.3.4
+        - Left/right offset profiles with configurable distance and colour
+        - Configurable X:Y axis scale ratio
+        - New name, icon, menu and settings (installs side by side with Profile tool)
 
 tags=raster, vector, profile, offset
 
