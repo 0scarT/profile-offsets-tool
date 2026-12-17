@@ -40,6 +40,7 @@ from qgis.PyQt.QtCore import QSettings, Qt
 # from qgis.PyQt.QtSvg import *  # required in some distros
 from qgis.PyQt.QtWidgets import QWidget
 
+from .. import pyqtgraph as pg
 from ..ui.ptdockwidget import PTDockWidget
 from . import profilers
 
@@ -58,8 +59,8 @@ class ProfileToolCore(QWidget):
         self.instance = QgsProject.instance()
 
         # remimber repository for saving
-        if QSettings().value("profiletool/lastdirectory") != "":
-            self.loaddirectory = QSettings().value("profiletool/lastdirectory")
+        if QSettings().value("profile_offsets_tool/lastdirectory") != "":
+            self.loaddirectory = QSettings().value("profile_offsets_tool/lastdirectory")
         else:
             self.loaddirectory = ""
 
@@ -401,7 +402,7 @@ class ProfileToolCore(QWidget):
                     feat['d'] = x.item()
                     feat['z'] = y.item()
                     provider.addFeatures([feat])
-                    self.iface.messageBar().pushMessage("Profile Tool", "Point added to layer \"profile_points\"", level=Qgis.Info)
+                    self.iface.messageBar().pushMessage("Profile Offsets Tool", "Point added to layer \"profile_points\"", level=Qgis.Info)
                     qmlPath = os.path.dirname(__file__)
                     qmlPath = os.path.dirname(qmlPath)
                     self.pointLayer.loadNamedStyle(qmlPath+'/profile_points/profile_points.qml')
@@ -587,8 +588,7 @@ class ProfileToolCore(QWidget):
                 if xtoplot is not None and ytoplot is not None:
                     for item in self.dockwidget.plotWdg.allChildItems():
                         if (
-                            str(type(item))
-                            == "<class 'profiletool.pyqtgraph.graphicsItems.InfiniteLine.InfiniteLine'>"  # noqa: E501
+                            isinstance(item, pg.InfiniteLine)
                         ):
                             if item.name() == "cross_vertical":
                                 item.show()
@@ -597,8 +597,7 @@ class ProfileToolCore(QWidget):
                                 item.show()
                                 item.setPos(ytoplot)
                         elif (
-                            str(type(item))
-                            == "<class 'profiletool.pyqtgraph.graphicsItems.TextItem.TextItem'>"
+                            isinstance(item, pg.TextItem)
                         ):
                             if item.textItem.toPlainText()[0] == "X":
                                 item.show()

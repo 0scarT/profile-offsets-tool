@@ -1,19 +1,24 @@
 [general]
-name=Profile tool
+name=Profile Offsets Tool
 qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
-description=Plots terrain profile
-about=This tool plots profile lines from raster layers or point vector layer with elevation field. Supports multiple lines as well as graph export to svg, pdf, png or csv file. Supports 3D polyline export to dxf. 
+description=Plots terrain profiles with left/right offset profiles
+about=Plots profile lines from raster layers or point vector layers with an elevation field, with optional offset profiles to the left and right of the drawn line (configurable distance and colour) and a configurable X:Y axis scale ratio. Supports multiple lines, graph export to svg, pdf, png or csv, and 3D polyline export to dxf. This is a fork of the "Profile tool" plugin (https://github.com/PANOimagen/profiletool) by Borys Jurgiel, Patrice Verchere, Etienne Tourigny and Javier Becerra, licensed under GNU GPL 2+.
 category=Raster
-version=4.4.0
-author=Borys Jurgiel - Patrice Verchere - Etienne Tourigny - Javier Becerra
-email=javier@panoimagen.com
+version=1.0.0
+author=Oscar Törsleff
+email=otorsleff@gmail.com
 supportsQt6=True
 experimental=False
 deprecated=False
 
 changelog=
-    4.4.0 : Add option to show 2 additional offset profiles (left/right of the drawn line, configurable distance and color, default 10m)
+    1.0.0 : First release as "Profile Offsets Tool", forked from Profile tool 4.3.4
+        - Add option to show 2 additional offset profiles (left/right of the drawn line, configurable distance and color, default 5m, on by default)
+        - Add configurable fixed X:Y axis scale ratio (default 0.1 = 10x vertical exaggeration), replacing the 1:1-only "Same axis scale" option (PyQtGraph only)
+        - Renamed so it can be installed side by side with the original Profile tool
+    -----------------------------------------------------------------
+    Original Profile tool history:
     4.3.4 : Remaining fixes for QGIS4 support (#108 by @Githubcopilot111)
     4.3.3 : QGIS4 support (#106 by @kannes)
     4.3.2 : Add support for picking and saving profile points when "Link mouse position" and "Tools Settings > Save seleted points..." are enabled(by Christoph Candido - github/cxcandid)
@@ -80,9 +85,6 @@ changelog=
     3.0   : -Enable profile along polyline
             -Enable "on the fly" working with raster
 
-tags=raster, vector, profile
+tags=raster, vector, profile, offset
 
-homepage=https://github.com/PANOimagen/profiletool
-tracker=https://github.com/PANOimagen/profiletool/issues
-repository=https://github.com/PANOimagen/profiletool
 icon=icons/profileIcon.png

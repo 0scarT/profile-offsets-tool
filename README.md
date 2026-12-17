@@ -1,20 +1,22 @@
-# Profile Tool ![image](https://github.com/PANOimagen/profiletool/blob/master/icons/profileIcon.png?raw=true)
+# Profile Offsets Tool
 
-This tool plots profile lines from raster layers or point vector layer with elevation field. 
-Supports multiple lines as well as graph export to svg, pdf, png or csv file. 
-Supports 3D polyline export to dxf. 
+QGIS plugin that plots profile lines from raster layers or point vector layers with an elevation field,
+with optional **offset profiles** to the left and right of the drawn line (configurable distance and colour)
+and a configurable **X:Y axis scale ratio**.
+Supports multiple lines as well as graph export to svg, pdf, png or csv file.
+Supports 3D polyline export to dxf.
 
-**Authors:** Borys Jurgiel - Patrice Verchere - Etienne Tourigny - Javier Becerra
+It has its own name, menu, dock and settings, so it can be installed side by side with the original Profile Tool.
 
-**Current mantainer:** PANOimagen S.L.
+**Author:** Oscar Törsleff
 
-**email:** *javier@panoimagen.com*
+## Origin
 
-Fork of etiennesky/profiletool QGis plugin. We add support to select all 
-the features in a Layer and visualization of slope profile in addition to height profile. 
-This work has been partially funded by the C.A. La Rioja
+This is a fork of the [Profile Tool](https://github.com/PANOimagen/profiletool) QGIS plugin
+(version 4.3.4), by Borys Jurgiel, Patrice Verchere, Etienne Tourigny and Javier Becerra
+(maintained by PANOimagen S.L., itself a fork of etiennesky/profiletool).
 
-**Profile Tool license:**
+**License:**
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

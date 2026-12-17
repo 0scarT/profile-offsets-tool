@@ -5,4 +5,4 @@ SOURCES = ../profileplugin.py \
     ../ui/ptdockwidget.py \
     ../ui/dlgabout.py
     
-TRANSLATIONS = profiletool_de.ts
+TRANSLATIONS = profile_offsets_tool_de.ts

@@ -54,6 +54,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 # plugin import
+from .. import pyqtgraph as pg
 from ..tools.plottingtool import PlottingTool
 from ..tools.tableviewtool import TableViewTool
 
@@ -72,7 +73,7 @@ FormClass = uic.loadUiType(uiFilePath)[0]
 
 class PTDockWidget(QDockWidget, FormClass):
 
-    TITLE = "ProfileTool"
+    TITLE = "ProfileOffsetsTool"
     TYPE = None
 
     closed = pyqtSignal()
@@ -121,13 +122,18 @@ class PTDockWidget(QDockWidget, FormClass):
 
         # offset profile colors (persisted between sessions)
         self.offsetLeftColor = QColor(
-            QSettings().value("profiletool/offsetLeftColor", "#00aaff")
+            QSettings().value("profile_offsets_tool/offsetLeftColor", "#00aaff")
         )
         self.offsetRightColor = QColor(
-            QSettings().value("profiletool/offsetRightColor", "#ff5500")
+            QSettings().value("profile_offsets_tool/offsetRightColor", "#ff5500")
         )
         self.updateOffsetColorButton(self.btnOffsetLeftColor, self.offsetLeftColor)
         self.updateOffsetColorButton(self.btnOffsetRightColor, self.offsetRightColor)
+
+        # axis scale ratio (persisted between sessions)
+        self.sbAxisScaleRatio.setValue(
+            float(QSettings().value("profile_offsets_tool/axisScaleRatio", 0.1))
+        )
 
         # Signals
         self.butSaveAs.clicked.connect(self.saveAs)
@@ -149,6 +155,7 @@ class PTDockWidget(QDockWidget, FormClass):
         self.btnOffsetRightColor.clicked.connect(self.pickOffsetRightColor)
 
         self.cbSameAxisScale.stateChanged.connect(self._onSameAxisScaleStateChanged)
+        self.sbAxisScaleRatio.editingFinished.connect(self._onAxisScaleRatioChanged)
 
     # ********************************************************************************
     # init things ****************************************************************
@@ -282,16 +289,14 @@ class PTDockWidget(QDockWidget, FormClass):
                 self.checkBox_mpl_tracking.setEnabled(True)
                 for item in self.plotWdg.allChildItems():
                     if (
-                        str(type(item))
-                        == "<class 'profiletool.pyqtgraph.graphicsItems.InfiniteLine.InfiniteLine'>"
+                        isinstance(item, pg.InfiniteLine)
                     ):
                         if item.name() == "cross_vertical":
                             item.show()
                         elif item.name() == "cross_horizontal":
                             item.show()
                     elif (
-                        str(type(item))
-                        == "<class 'profiletool.pyqtgraph.graphicsItems.TextItem.TextItem'>"
+                        isinstance(item, pg.TextItem)
                     ):
                         if item.textItem.toPlainText()[0] == "X":
                             item.show()
@@ -304,16 +309,14 @@ class PTDockWidget(QDockWidget, FormClass):
 
                 for item in self.plotWdg.allChildItems():
                     if (
-                        str(type(item))
-                        == "<class 'profiletool.pyqtgraph.graphicsItems.InfiniteLine.InfiniteLine'>"
+                        isinstance(item, pg.InfiniteLine)
                     ):
                         if item.name() == "cross_vertical":
                             item.hide()
                         elif item.name() == "cross_horizontal":
                             item.hide()
                     elif (
-                        str(type(item))
-                        == "<class 'profiletool.pyqtgraph.graphicsItems.TextItem.TextItem'>"
+                        isinstance(item, pg.TextItem)
                     ):
                         if item.textItem.toPlainText()[0] == "X":
                             item.hide()
@@ -382,7 +385,7 @@ class PTDockWidget(QDockWidget, FormClass):
         if color.isValid():
             self.offsetLeftColor = color
             self.updateOffsetColorButton(self.btnOffsetLeftColor, color)
-            QSettings().setValue("profiletool/offsetLeftColor", color.name())
+            QSettings().setValue("profile_offsets_tool/offsetLeftColor", color.name())
             self.refreshPlot()
 
     def pickOffsetRightColor(self):
@@ -390,7 +393,7 @@ class PTDockWidget(QDockWidget, FormClass):
         if color.isValid():
             self.offsetRightColor = color
             self.updateOffsetColorButton(self.btnOffsetRightColor, color)
-            QSettings().setValue("profiletool/offsetRightColor", color.name())
+            QSettings().setValue("profile_offsets_tool/offsetRightColor", color.name())
             self.refreshPlot()
 
     def _onClick(self, index1):  # action when clicking the tableview
@@ -408,14 +411,27 @@ class PTDockWidget(QDockWidget, FormClass):
 
     def _onSameAxisScaleStateChanged(self, state):
         """
-        Called whenever the checkbox button for same scale axis status has changed
-        if checked, plot will always keep same scale on both axis (aspect ratio of 1)
+        Called whenever the checkbox button for fixed axis scale ratio status has
+        changed. If checked, plot will always keep a fixed scale ratio between the
+        X and Y axis (as set by sbAxisScaleRatio, default 0.1, i.e. 10x vertical exaggeration).
 
         Only supported with PyQtGraph
         """
+        checked = state == Qt.CheckState.Checked
+        self.sbAxisScaleRatio.setEnabled(checked and self.plotlibrary == "PyQtGraph")
 
         if self.plotlibrary == "PyQtGraph":
-            self.plotWdg.getViewBox().setAspectLocked(state == Qt.CheckState.Checked)
+            self.plotWdg.getViewBox().setAspectLocked(checked, self.sbAxisScaleRatio.value())
+
+    def _onAxisScaleRatioChanged(self):
+        """
+        Called whenever the axis scale ratio spinbox value has changed. Updates the
+        locked aspect ratio (if currently enabled) and persists the value.
+        """
+        ratio = self.sbAxisScaleRatio.value()
+        QSettings().setValue("profile_offsets_tool/axisScaleRatio", ratio)
+        if self.plotlibrary == "PyQtGraph" and self.cbSameAxisScale.checkState() == Qt.CheckState.Checked:
+            self.plotWdg.getViewBox().setAspectLocked(True, ratio)
 
     # ********************************************************************************
     # coordinate tab ****************************************************************

@@ -1,5 +1,5 @@
 <RCC>
- <qresource prefix="/plugins/profiletool">
+ <qresource prefix="/plugins/profile_offsets_tool">
   <file>icons/profileIcon.png</file>
  </qresource>
 </RCC>

@@ -1,0 +1,142 @@
+PROFILE OFFSETS TOOL - USER GUIDE
+
+Profile Offsets Tool draws elevation or slope profiles along a line from raster layers, mesh layers or point layers with an elevation field. The result can be exported as an image, as a DXF polyline, or copied as a table.
+
+
+1. INSTALLATION
+
+Requirements: QGIS 3.40 to 4.x. No other plugins or Python packages are needed.
+Optional: Matplotlib (adds a second plotting library).
+
+Steps:
+- Copy the plugin folder "profile_offsets_tool" into the QGIS plugin directory:
+    Windows: %APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\
+    Linux: ~/.local/share/QGIS/QGIS3/profiles/default/python/plugins/
+    macOS: ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/
+- Restart QGIS.
+- Open Plugins > Manage and Install Plugins... and enable "Profile Offsets Tool".
+
+
+2. STARTING THE TOOL
+
+- Click the Profile Offsets Tool icon in the toolbar, or go to Plugins > Profile Offsets Tool > Terrain profile (offsets).
+- A panel opens with a graph at the top and three tabs: Profile, Table and Settings.
+- To stop the tool, close the panel.
+
+
+3. QUICK START
+
+- Load a DEM or another raster into QGIS.
+- Start Profile Offsets Tool. The active layer is added automatically if it can be profiled.
+- Make sure Selection is set to "Temporary polyline".
+- Left-click on the map to add points to the line.
+- Right-click to finish the line. The profile appears in the graph.
+- Right-click again to clear the line and start over.
+
+
+4. CHOOSING THE LINE (Profile tab > Selection)
+
+Temporary polyline
+    Left-click to add points, right-click to finish, right-click again to clear.
+    With "Live update" on, the graph updates after every click.
+
+Selected polyline
+    Make a line or point layer active, then click a feature on the map.
+    The closest feature is selected and profiled.
+
+Selected layer
+    All features in the active line or point layer are profiled as one line.
+    The profile updates when you switch the active layer.
+
+
+5. MANAGING LAYERS (Profile tab)
+
+- Add Layer: choose a layer from the list.
+    Raster: choose the band.
+    Point layer: choose the numeric field with the elevation ("z" is pre-selected if it exists).
+    Mesh layer: choose the dataset.
+- Remove Layer: removes a layer from the graph.
+- In the layer table:
+    Click the checkbox to show or hide a curve.
+    Click the color cell to change the curve color.
+- The same raster can be added several times with different bands.
+
+
+6. WORKING WITH THE GRAPH
+
+- Profile type (drop-down above the graph): Height, Slope (%) or Slope (degrees).
+- Interpolated profile:
+    Checked: values are sampled along the whole line.
+    Unchecked: only the line's points (vertices) are sampled.
+- minimum / maximum: set the range of the vertical axis.
+- Reset view: fit the graph to the data.
+- Navigation (PyQtGraph): drag to pan, mouse wheel to zoom, right-click the graph for more options.
+- Show cursor: a cursor follows the mouse on the graph.
+- Link mouse position on graph with canvas: shows the matching position on the map while you move over the graph.
+
+Saving points from the graph:
+- Turn on "Show cursor" and "Link mouse position on graph with canvas".
+- In Settings, turn on "Save selected points in layer profile_points".
+- Click on the graph. The point is saved in a layer called "profile_points" with:
+    d = distance from the start of the line
+    z = value at that point
+- If the layer does not exist, it is created as a temporary layer.
+
+
+7. EXPORTING
+
+Choose a format in the drop-down at the bottom of the Profile tab, then click "Save as".
+
+- Graph - PNG (both plot libraries)
+- Graph - SVG (both plot libraries)
+- Graph - PDF (Matplotlib only)
+- Graph - print (PS) (Matplotlib only)
+- 3D line - DXF: polyline with x, y, z (both plot libraries)
+- 2D Profile - DXF: distance and height (both plot libraries)
+
+
+8. TABLE TAB
+
+Each profiled layer has these buttons:
+- Copy to clipboard: distance and value, ready to paste into Excel.
+- Copy to clipboard (with coordinates): also includes X and Y.
+- Create Temporary layer: makes a point layer with the profile points.
+
+
+9. SETTINGS TAB
+
+Plot library
+    PyQtGraph (default) or Matplotlib (only shown if Matplotlib is installed).
+
+Live update
+    Redraws the profile after each click while drawing.
+    Turn it off for large rasters to keep QGIS responsive.
+
+Fixed axis scale ratio / X : Y ratio
+    Locks the scale between the axes. The value is how long one distance unit is drawn compared with one height unit. Default 0.1 draws heights 10 times larger than distances (10x vertical exaggeration); 1 is true scale.
+    PyQtGraph only.
+
+Full resolution enabled
+    Off: each line segment is sampled with at most 1000 points.
+    On: segments are sampled at the raster's full resolution (slower).
+
+Save selected points in layer "profile_points"
+    See section 6.
+
+Show offset profiles
+    Draws two extra profiles parallel to the line, one on the left and one on the right. On by default. Left and right are as seen walking along the line from its first to its last point.
+
+Offset distance (m)
+    Perpendicular distance from the line to each offset profile, in map units. The same distance is used on both sides. Default is 5.
+
+Left / Right offset color
+    Colors of the two offset profiles.
+
+
+10. TIPS AND TROUBLESHOOTING
+
+- "No raster to add": no layer in the map can be profiled, or all are already added.
+- Distances use the map's coordinate system units. Use a projected system in meters so distances, slopes and offsets make sense.
+- Point layers need at least one numeric field with the elevation.
+- Profiles are slow: turn off "Full resolution" and/or "Live update".
+- Matplotlib is missing from "Plot library": it is not installed in QGIS's Python. PyQtGraph has all the features.

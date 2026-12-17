@@ -467,7 +467,7 @@ class PlottingTool:
 
         if fileName:
             wdg.profiletoolcore.loaddirectory = os.path.dirname(fileName)
-            QSettings().setValue("profiletool/lastdirectory", wdg.profiletoolcore.loaddirectory)
+            QSettings().setValue("profile_offsets_tool/lastdirectory", wdg.profiletoolcore.loaddirectory)
 
             if library == "PyQtGraph":
                 exporter = exporters.SVGExporter(wdg.plotWdg.getPlotItem().scene())
@@ -487,7 +487,7 @@ class PlottingTool:
 
         if fileName:
             wdg.profiletoolcore.loaddirectory = os.path.dirname(fileName)
-            QSettings().setValue("profiletool/lastdirectory", wdg.profiletoolcore.loaddirectory)
+            QSettings().setValue("profile_offsets_tool/lastdirectory", wdg.profiletoolcore.loaddirectory)
 
             if library == "PyQtGraph":
                 exporter = exporters.ImageExporter(wdg.plotWdg.getPlotItem())
@@ -509,7 +509,7 @@ class PlottingTool:
         )
         if fileName:
             wdg.profiletoolcore.loaddirectory = os.path.dirname(fileName)
-            QSettings().setValue("profiletool/lastdirectory", wdg.profiletoolcore.loaddirectory)
+            QSettings().setValue("profile_offsets_tool/lastdirectory", wdg.profiletoolcore.loaddirectory)
 
             drawing = dxf.drawing(fileName)
             for profile in profiles:

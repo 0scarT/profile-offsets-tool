@@ -45,7 +45,7 @@ class ProfilePlugin:
         self.plugin_dir = path.dirname(__file__)
         # initialize locale
         locale = QgsSettings().value("locale/userLocale", "en_US")[0:2]
-        locale_path = path.join(self.plugin_dir, "i18n", f"profiletool_{locale}.qm")
+        locale_path = path.join(self.plugin_dir, "i18n", f"profile_offsets_tool_{locale}.qm")
 
         if path.exists(locale_path):
             self.translator = QTranslator()
@@ -60,17 +60,17 @@ class ProfilePlugin:
         # create action
         self.action = QAction(
             QIcon(path.join(self.plugin_dir, "icons/profileIcon.png")),
-            self.tr("Terrain profile"),
+            self.tr("Terrain profile (offsets)"),
             self.iface.mainWindow(),
         )
-        self.action.setWhatsThis(self.tr("Plots terrain profiles"))
+        self.action.setWhatsThis(self.tr("Plots terrain profiles with offset profiles"))
         self.action.triggered.connect(self.run)
         self.aboutAction = QAction("About", self.iface.mainWindow())
         self.aboutAction.triggered.connect(self.about)
         # add toolbar button and menu item
         self.iface.addToolBarIcon(self.action)
-        self.iface.addPluginToMenu("&Profile Tool", self.action)
-        self.iface.addPluginToMenu("&Profile Tool", self.aboutAction)
+        self.iface.addPluginToMenu("&Profile Offsets Tool", self.action)
+        self.iface.addPluginToMenu("&Profile Offsets Tool", self.aboutAction)
 
     def unload(self):
         with suppress(AttributeError, RuntimeError, TypeError):
@@ -78,8 +78,8 @@ class ProfilePlugin:
             self.canvas.mapToolSet.disconnect(self.mapToolChanged)
 
         self.iface.removeToolBarIcon(self.action)
-        self.iface.removePluginMenu("&Profile Tool", self.action)
-        self.iface.removePluginMenu("&Profile Tool", self.aboutAction)
+        self.iface.removePluginMenu("&Profile Offsets Tool", self.action)
+        self.iface.removePluginMenu("&Profile Offsets Tool", self.aboutAction)
 
     def tr(self, message):
         return QCoreApplication.translate("ProfilePlugin", message)

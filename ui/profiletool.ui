@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>ProfileTool</class>
- <widget class="QDockWidget" name="ProfileTool">
+ <widget class="QDockWidget" name="ProfileOffsetsTool">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Profile Tool</string>
+   <string>Profile Offsets Tool</string>
   </property>
   <widget class="QWidget" name="dockWidgetContents">
    <property name="sizePolicy">
@@ -560,11 +560,47 @@ on graph with canvas</string>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="cbSameAxisScale">
-             <property name="text">
-              <string>Same axis scale</string>
-             </property>
-            </widget>
+            <layout class="QHBoxLayout" name="horizontalLayout_axisScale">
+             <item>
+              <widget class="QCheckBox" name="cbSameAxisScale">
+               <property name="toolTip">
+                <string>Locks the X and Y axis to a fixed scale ratio. Only supported with PyQtGraph.</string>
+               </property>
+               <property name="text">
+                <string>Fixed axis scale ratio</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_axisScaleRatio">
+               <property name="text">
+                <string>X : Y ratio</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDoubleSpinBox" name="sbAxisScaleRatio">
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+               <property name="toolTip">
+                <string>Screen length of one X axis unit relative to one Y axis unit. 0.1 (default) means 1 m height is drawn 10 times longer than 1 m distance (10x vertical exaggeration); 1 means true scale; 100 means heights are drawn 100 times shorter.</string>
+               </property>
+               <property name="decimals">
+                <number>2</number>
+               </property>
+               <property name="minimum">
+                <double>0.010000000000000</double>
+               </property>
+               <property name="maximum">
+                <double>100000.000000000000000</double>
+               </property>
+               <property name="value">
+                <double>0.100000000000000</double>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item>
             <widget class="QCheckBox" name="fullResolutionCheckBox">
@@ -593,6 +629,9 @@ on graph with canvas</string>
             <layout class="QHBoxLayout" name="horizontalLayout_offset">
              <item>
               <widget class="QCheckBox" name="cbOffsetProfiles">
+               <property name="checked">
+                <bool>true</bool>
+               </property>
                <property name="toolTip">
                 <string>Displays two additional profiles, offset to the left and right of the drawn line by the given distance.</string>
                </property>
@@ -611,7 +650,7 @@ on graph with canvas</string>
              <item>
               <widget class="QDoubleSpinBox" name="sbOffsetDistance">
                <property name="enabled">
-                <bool>false</bool>
+                <bool>true</bool>
                </property>
                <property name="toolTip">
                 <string>Distance (in map units) between the drawn line and each offset profile.</string>
@@ -626,7 +665,7 @@ on graph with canvas</string>
                 <double>100000.000000000000000</double>
                </property>
                <property name="value">
-                <double>10.000000000000000</double>
+                <double>5.000000000000000</double>
                </property>
               </widget>
              </item>
@@ -644,7 +683,7 @@ on graph with canvas</string>
              <item>
               <widget class="QToolButton" name="btnOffsetLeftColor">
                <property name="enabled">
-                <bool>false</bool>
+                <bool>true</bool>
                </property>
                <property name="toolTip">
                 <string>Choose the color used to draw the left offset profile.</string>
@@ -664,7 +703,7 @@ on graph with canvas</string>
              <item>
               <widget class="QToolButton" name="btnOffsetRightColor">
                <property name="enabled">
-                <bool>false</bool>
+                <bool>true</bool>
                </property>
                <property name="toolTip">
                 <string>Choose the color used to draw the right offset profile.</string>

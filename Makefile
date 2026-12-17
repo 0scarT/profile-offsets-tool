@@ -1,7 +1,7 @@
 #/***************************************************************************
-# ProfileTool
+# Profile Offsets Tool
 # 
-# ProfileTool
+# Profile Offsets Tool
 #                             -------------------
 #        begin                : 2012-03-03
 #        copyright            : (C) 2012 by patricev
@@ -17,7 +17,7 @@
 # *                                                                         *
 # ***************************************************************************/
 # Makefile for a PyQGIS plugin 
-PLUGINNAME = profiletool
+PLUGINNAME = profile_offsets_tool
 PY_FILES =  __init__.py  profileplugin.py
 PY_FILES1 = doProfile.py  selectPointTool.py
 EXTRAS = metadata.txt resources.qrc
