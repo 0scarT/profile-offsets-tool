@@ -1,3 +1,4 @@
+import contextlib
 import weakref
 from time import perf_counter
 
@@ -84,22 +85,20 @@ class SignalProxy(QtCore.QObject):
 
     def disconnect(self):
         self.blockSignal = True
-        try:
+        with contextlib.suppress(Exception):
             self.signal.disconnect(self.signalReceived)
-        except:
-            pass
         try:
-            slot = self.slot()
-            if slot is not None:
-                self.sigDelayed.disconnect(slot)
-        except:
-            pass
+            with contextlib.suppress(Exception):
+                slot = self.slot()
+                if slot is not None:
+                    self.sigDelayed.disconnect(slot)
         finally:
             self.slot = None
 
     def connectSlot(self, slot):
         """Connect the `SignalProxy` to an external slot"""
-        assert self.slot is None, "Slot was already connected!"
+        if not (self.slot is None):
+            raise AssertionError("Slot was already connected!")
         self.slot = weakref.ref(slot)
         self.sigDelayed.connect(slot)
         self.blockSignal = False

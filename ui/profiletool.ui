@@ -569,6 +569,9 @@ on graph with canvas</string>
                <property name="text">
                 <string>Fixed axis scale ratio</string>
                </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
               </widget>
              </item>
              <item>

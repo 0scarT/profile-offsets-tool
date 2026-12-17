@@ -113,7 +113,7 @@ Live update
     Turn it off for large rasters to keep QGIS responsive.
 
 Fixed axis scale ratio / X : Y ratio
-    Locks the scale between the axes. The value is how long one distance unit is drawn compared with one height unit. Default 0.1 draws heights 10 times larger than distances (10x vertical exaggeration); 1 is true scale.
+    On by default. Locks the scale between the axes. The value is how long one distance unit is drawn compared with one height unit. Default 0.1 draws heights 10 times larger than distances (10x vertical exaggeration); 1 is true scale.
     PyQtGraph only.
 
 Full resolution enabled

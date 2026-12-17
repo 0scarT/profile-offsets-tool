@@ -22,6 +22,7 @@
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #
 # ---------------------------------------------------------------------
+import contextlib
 import os
 from math import sqrt
 
@@ -191,11 +192,9 @@ class PlottingTool:
                     model1.item(i, 1).data(Qt.ItemDataRole.BackgroundRole),
                     tmp_name,
                 )
-            try:
+            with contextlib.suppress(Exception):
                 self.reScalePlot(wdg, profiles, library)
                 wdg.plotWdg.figure.get_axes()[0].set_xbound(0, max(profiles[-1]["plot_x"]))
-            except Exception:
-                pass
             wdg.plotWdg.figure.get_axes()[0].redraw_in_frame()
             wdg.plotWdg.draw()
 
@@ -336,10 +335,8 @@ class PlottingTool:
             pitems = wdg.plotWdg.getPlotItem().listDataItems()
             for item in pitems:
                 wdg.plotWdg.removeItem(item)
-            try:
+            with contextlib.suppress(Exception):
                 wdg.plotWdg.scene().sigMouseMoved.disconnect(self.mouseMoved)
-            except Exception:
-                pass
 
         elif library == "Matplotlib" and has_mpl:
             wdg.plotWdg.figure.get_axes()[0].cla()

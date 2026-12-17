@@ -1,3 +1,4 @@
+import contextlib
 from collections import OrderedDict
 
 import numpy as np
@@ -249,10 +250,8 @@ class ScatterPlotWidget(QtWidgets.QSplitter):
 
 
         if self.scatterPlot is not None:
-            try:
+            with contextlib.suppress(Exception):
                 self.scatterPlot.sigPointsClicked.disconnect(self.plotClicked)
-            except:
-                pass
         
         self._visibleXY = xy
         self._visibleData = data

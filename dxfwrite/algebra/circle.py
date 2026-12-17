@@ -18,7 +18,8 @@ class Circle(object):
     def __init__(self, center_point, radius=1.0):
         self._center_point = center_point
         self._radius = float(radius)
-        assert(self.radius>0.)
+        if not ((self.radius>0.)):
+            raise AssertionError()
 
     @staticmethod
     def create_3P(p1, p2, p3):

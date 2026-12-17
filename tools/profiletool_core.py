@@ -24,6 +24,7 @@
 #
 # ---------------------------------------------------------------------
 
+import contextlib
 from contextlib import suppress
 
 import numpy as np
@@ -488,11 +489,9 @@ class ProfileToolCore(QWidget):
         case matplotlib library
         """
         if event.xdata:
-            try:
+            with contextlib.suppress(Exception):
                 if self.vline:
                     self.dockwidget.plotWdg.figure.get_axes()[0].lines.remove(self.vline)
-            except Exception:
-                pass
             xdata = float(event.xdata)
             self.vline = self.dockwidget.plotWdg.figure.get_axes()[0].axvline(
                 xdata, linewidth=2, color="k"

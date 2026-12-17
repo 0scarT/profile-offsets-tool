@@ -372,10 +372,8 @@ def objectSize(obj, ignore=None, verbose=False, depth=0, recursive=False):
         size = 0
         
     if isinstance(obj, ndarray):
-        try:
+        with contextlib.suppress(Exception):
             size += len(obj.data)
-        except:
-            pass
             
         
     if recursive:
@@ -1069,11 +1067,9 @@ def qObjectReport(verbose=False):
             oid = id(obj)
             if oid not in QObjCache:
                 QObjCache[oid] = typeStr(obj) + "  " + obj.objectName()
-                try:
+                with contextlib.suppress(Exception):
                     QObjCache[oid] += "  " + obj.parent().objectName()
                     QObjCache[oid] += "  " + obj.text()
-                except:
-                    pass
             print("check obj", oid, str(QObjCache[oid]))
             if obj.parent() is None:
                 walkQObjectTree(obj, count, verbose)

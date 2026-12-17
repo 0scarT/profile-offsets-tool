@@ -38,7 +38,7 @@ Settings (on the **Settings** tab):
 | Show offset profiles | On |
 | Offset distance | 5 m (map units), same on both sides |
 | Left / right offset colour | light blue / orange |
-| Fixed X:Y axis scale ratio | 0.1 (10× vertical exaggeration); 1 = true scale |
+| Fixed X:Y axis scale ratio | On, 0.1 (10× vertical exaggeration); 1 = true scale |
 
 Results can be exported as PNG, SVG, PDF, a 3D or 2D DXF polyline, copied as a table, or saved as a point layer.
 

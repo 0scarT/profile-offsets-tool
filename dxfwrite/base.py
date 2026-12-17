@@ -187,7 +187,8 @@ class DXFAtom(object):
     def group_code(self): return self._group_code
 
     def __eq__(self, atom):
-        assert isinstance(atom, DXFAtom)
+        if not (isinstance(atom, DXFAtom)):
+            raise AssertionError()
         return (self.group_code == atom.group_code) and \
                (self.value == atom.value)
 

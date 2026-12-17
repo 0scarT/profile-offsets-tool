@@ -134,6 +134,10 @@ class PTDockWidget(QDockWidget, FormClass):
         self.sbAxisScaleRatio.setValue(
             float(QSettings().value("profile_offsets_tool/axisScaleRatio", 0.1))
         )
+        # fixed axis scale ratio on/off (on by default, persisted between sessions)
+        self.cbSameAxisScale.setChecked(
+            QSettings().value("profile_offsets_tool/fixedAxisScale", True, type=bool)
+        )
 
         # Signals
         self.butSaveAs.clicked.connect(self.saveAs)
@@ -155,6 +159,11 @@ class PTDockWidget(QDockWidget, FormClass):
         self.btnOffsetRightColor.clicked.connect(self.pickOffsetRightColor)
 
         self.cbSameAxisScale.stateChanged.connect(self._onSameAxisScaleStateChanged)
+        # clicked is only emitted for user clicks, so switching to Matplotlib
+        # (which unchecks the box) does not overwrite the saved preference
+        self.cbSameAxisScale.clicked.connect(
+            lambda checked: QSettings().setValue("profile_offsets_tool/fixedAxisScale", bool(checked))
+        )
         self.sbAxisScaleRatio.editingFinished.connect(self._onAxisScaleRatioChanged)
 
     # ********************************************************************************

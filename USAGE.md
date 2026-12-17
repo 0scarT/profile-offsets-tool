@@ -106,7 +106,7 @@ The **Table** tab has one box per profiled layer, with these buttons:
 |---|---|
 | **Plot library** | *PyQtGraph* (default) or *Matplotlib* (only shown if Matplotlib is installed). |
 | **Live update** | Redraw the profile after each click while drawing a temporary polyline. Turn it off for large rasters to keep QGIS responsive. |
-| **Fixed axis scale ratio** / **X : Y ratio** | Lock the X:Y scale. The value is how long one X (distance) unit is drawn compared with one Y (height) unit. The default 0.1 draws heights 10× larger than distances (10× vertical exaggeration); 1 is true scale. PyQtGraph only. |
+| **Fixed axis scale ratio** / **X : Y ratio** | On by default. Lock the X:Y scale. The value is how long one X (distance) unit is drawn compared with one Y (height) unit. The default 0.1 draws heights 10× larger than distances (10× vertical exaggeration); 1 is true scale. PyQtGraph only. |
 | **Full resolution enabled** | Unchecked: each segment is sampled with at most 1000 points. Checked: segments are sampled at the raster's full resolution. This is slower. |
 | **Save selected points in layer "profile_points"** | See section 6. |
 | **Show offset profiles** | Draws two additional profiles parallel to the line, one to the left and one to the right. On by default. "Left" and "right" are as seen walking along the line from its first point to its last point. |

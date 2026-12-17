@@ -303,7 +303,10 @@ class DataReaderTool:
                 if profile1["band"] > -1:
                     try:
                         interptemp = float(featPnt[profile1["band"]])
-                    except:
+                    except (KeyError, IndexError, TypeError, ValueError):
+                        interptemp = None
+                    if interptemp is None:
+                        # no numeric value in this feature's field: skip it
                         continue
                 else:
                     interptemp = None

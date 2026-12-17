@@ -1,3 +1,4 @@
+import contextlib
 import itertools
 import math
 import weakref
@@ -1178,11 +1179,9 @@ class SpotItem(object):
         symbol = self._data['symbol']
         if symbol is None:
             symbol = self._plot.opts['symbol']
-        try:
+        with contextlib.suppress(Exception):
             n = int(symbol)
             symbol = list(Symbols.keys())[n % len(Symbols)]
-        except:
-            pass
         return symbol
 
     def setSymbol(self, symbol):

@@ -1,3 +1,4 @@
+import contextlib
 import math
 import sys
 import weakref
@@ -439,10 +440,8 @@ class ViewBox(GraphicsWidget):
 
     def removeItem(self, item):
         """Remove an item from this view."""
-        try:
+        with contextlib.suppress(Exception):
             self.addedItems.remove(item)
-        except:
-            pass
 
         scene = self.scene()
         if scene is not None:
