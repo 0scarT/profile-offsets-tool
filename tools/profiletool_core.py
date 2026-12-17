@@ -173,16 +173,23 @@ class ProfileToolCore(QWidget):
             join_style = QgsGeometry.JoinStyleRound
         geom = QgsGeometry.fromPolylineXY([QgsPointXY(*p) for p in points])
         offsetGeom = geom.offsetCurve(distance, 8, join_style, 2.0)
-        if offsetGeom.isEmpty():
+        if offsetGeom.isNull() or offsetGeom.isEmpty():
             return []
-        polyline = offsetGeom.asPolyline()
-        if not polyline:
-            # offsetCurve can occasionally return a multi-part geometry
-            # (e.g. sharp angles): use the longest part.
-            parts = offsetGeom.asMultiPolyline()
+        if offsetGeom.isMultipart():
+            # offsetCurve can return a MultiLineString (e.g. sharp turns or a
+            # line that doubles back). Join touching parts; if it is still
+            # multi-part, use the longest part. asPolyline() must not be called
+            # on a multi-part geometry: QGIS 4 raises TypeError for it.
+            merged = offsetGeom.mergeLines()
+            if not merged.isNull() and not merged.isEmpty():
+                offsetGeom = merged
+        if offsetGeom.isMultipart():
+            parts = [p for p in offsetGeom.asMultiPolyline() if len(p) > 1]
             if not parts:
                 return []
-            polyline = max(parts, key=len)
+            polyline = max(parts, key=lambda p: QgsGeometry.fromPolylineXY(p).length())
+        else:
+            polyline = offsetGeom.asPolyline()
         return [[pt.x(), pt.y()] for pt in polyline]
 
     def readLayerProfile(self, row, points, offset_distance=0.0):
@@ -255,8 +262,13 @@ class ProfileToolCore(QWidget):
         offsetDistance = self.dockwidget.sbOffsetDistance.value()
         # Vector layers are offset by building an actual buffered/joined
         # offset line to search features along (computed once, shared by
-        # all vector rows below).
-        if offsetEnabled:
+        # all vector rows below). Raster/mesh rows don't need it.
+        hasVectorRow = any(
+            self.dockwidget.mdl.item(i, 5).data(Qt.ItemDataRole.EditRole).type()
+            == QgsMapLayer.VectorLayer
+            for i in range(self.dockwidget.mdl.rowCount())
+        )
+        if offsetEnabled and hasVectorRow:
             vectorPointsLeft = self.computeOffsetPoints(self.pointstoDraw, offsetDistance)
             vectorPointsRight = self.computeOffsetPoints(self.pointstoDraw, -offsetDistance)
         else:
